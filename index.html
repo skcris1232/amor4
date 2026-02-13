@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños mi chaparrita 🎂💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background: linear-gradient(180deg,#ffd1dc,#fff1f6);
+  overflow-x:hidden;
+}
+
+/* PANTALLA INICIO */
+#inicio{
+  position:fixed;
+  inset:0;
+  background: linear-gradient(180deg,#ff8fb3,#ffb6d5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  z-index:10;
+}
+
+#inicio button{
+  margin-top:20px;
+  padding:16px 32px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff3d7f;
+  cursor:pointer;
+}
+
+/* TARJETA */
+.card{
+  background:white;
+  width:92%;
+  max-width:380px;
+  margin:90px auto 40px;
+  border-radius:25px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer{
+  from{opacity:0; transform:scale(.9)}
+  to{opacity:1; transform:scale(1)}
+}
+
+h1{
+  color:#ff3d7f;
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:14px;
+  color:#444;
+  line-height:1.5;
+}
+
+/* FOTO */
+.foto{
+  width:100%;
+  height:230px;
+  border-radius:18px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.foto img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* BOTÓN */
+button{
+  background:#ff3d7f;
+  color:white;
+  border:none;
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+/* MENSAJE ESPECIAL */
+.mensaje{
+  margin-top:18px;
+  font-size:15px;
+  color:#ff2d7a;
+  font-weight:bold;
+  animation: latido 1.5s infinite;
+}
+
+@keyframes latido{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+/* TEXTO LARGO */
+.texto-amor{
+  margin-top:16px;
+  font-size:14px;
+  color:#555;
+  background:#fff5f9;
+  padding:14px;
+  border-radius:15px;
+}
+
+/* CONFETI */
+.confeti{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation: caer 6s linear infinite;
+}
+
+@keyframes caer{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIO -->
+<div id="inicio">
+  <h1>🎉 mi chaparrita 🎉</h1>
+  <p>Tengo una sorpresa de cumpleaños para ti 💕</p>
+  <button onclick="entrar()">Abrir 🎁</button>
+</div>
+
+<!-- TARJETA -->
+<div class="card">
+  <h1>🎂 ¡Feliz Cumpleaños mi chaparrita! 🎂</h1>
+
+  <div class="foto">
+    <img id="imagen" src="foto1.jpg">
+  </div>
+
+  <p>
+    Hoy celebramos tus <b>19 años</b> 🎉  
+    y quiero recordarte lo especial que eres para mí 💖
+  </p>
+
+  <div class="texto-amor">
+    Feliz cumpleaños amor, me gustaría estar contigo en este momento  
+    pero lo malo es que no se puede, pero ya luego podremos estar juntos amor.  
+    Después podremos tener minis amor 🥹💕  
+    <br><br>
+    Quiero estar contigo para toda la vida amor y no lo olvides.  
+    Aunque a veces nos enojamos, quiero solucionar todo  
+    para estar contigo para toda la vida amor.  
+    <br><br>
+    Te amo mucho mi niña hermosa 💕☺️
+  </div>
+
+  <button onclick="playMusic()">🎶 Reproducir música</button>
+
+  <div class="mensaje">
+    Te amo muchísimo mi chaparrita, nunca lo olvides 💖
+  </div>
+</div>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+<script>
+/* ENTRAR */
+function entrar(){
+  document.getElementById("inicio").style.display="none";
+}
+
+/* MÚSICA */
+function playMusic(){
+  document.getElementById("musica").play();
+}
+
+/* FOTOS AUTOMÁTICAS */
+const fotos=["foto1.jpg","foto2.jpg","foto3.jpg"];
+let i=0;
+setInterval(()=>{
+  i=(i+1)%fotos.length;
+  document.getElementById("imagen").src=fotos[i];
+},3000);
+
+/* CONFETI */
+setInterval(()=>{
+  const c=document.createElement("div");
+  c.className="confeti";
+  c.innerHTML="🎉";
+  c.style.left=Math.random()*100+"vw";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
